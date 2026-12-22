@@ -42,17 +42,16 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.2 MB  
-**Submitted:** 2026-12-22T16:03:06.446Z  
+**Runtime:** 2 ms (beats 97.73%)  
+**Memory:** 47.6 MB (beats 8.14%)  
+**Submitted:** 2026-12-22T16:03:11.591Z  
 
 ```java
 class Solution {
     public void moveZeroes(int[] nums) {
-        int count=0;
-        int n=nums.length;
-        int numbers[]=new int[n];
-        int index=0;
+        int index = 0;
+
+        // Move all non-zero elements to the front
         for(int i = 0; i < nums.length; i++) {
             if(nums[i] != 0) {
                 nums[index] = nums[i];
@@ -65,7 +64,6 @@ class Solution {
             nums[index] = 0;
             index++;
         }
-        
     }
 }
 ```
