@@ -53,42 +53,35 @@ We return 0 because no subarrays meet the conditions.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 38 ms (beats 62.42%)  
-**Memory:** 98.1 MB (beats 70.33%)  
-**Submitted:** 2026-12-25T16:26:52.935Z  
+**Runtime:** 39 ms (beats 60.43%)  
+**Memory:** 98.3 MB (beats 56.96%)  
+**Submitted:** 2026-12-27T01:10:09.794Z  
 
 ```java
 class Solution {
     public long maximumSubarraySum(int[] nums, int k) {
        
-        HashSet<Integer> set = new HashSet<>();
-
-        long sum = 0;
-        long max = 0;
-
-        int left = 0;
-
-        for (int right = 0; right < nums.length; right++) {
-
-            while (set.contains(nums[right])) {
+        HashSet<Integer> set=new HashSet<>();
+        long max=0;
+        long sum=0;
+        int left=0;
+        int n=nums.length;
+        for(int right=0;right<nums.length;right++){
+            //when we encounter non unique integers in the array
+            while(set.contains(nums[right])){
                 set.remove(nums[left]);
-                sum -= nums[left];
+                sum-=nums[left];
                 left++;
             }
-
             set.add(nums[right]);
-            sum += nums[right];
-
-            if (right - left + 1 == k) {
-
-                max = Math.max(max, sum);
-
+            sum+=nums[right];
+            if(right-left+1==k){
+                max=Math.max(max,sum);
                 set.remove(nums[left]);
-                sum -= nums[left];
-                left++;
+                sum-=nums[left];
+                 left++;
             }
         }
-
         return max;
     }
 }
